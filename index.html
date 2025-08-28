@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Parcial 1 EDA</title>
+</head>
+<body>
+
+  <h2>Encuesta: ¿Cuál es tu lenguaje de programación favorito?</h2>
+  
+  <form id="pregunta">
+    <label>
+        <input type="radio" name="lenguaje" value="JavaScript"> JavaScript
+    </label><br>
+    <label>
+        <input type="radio" name="lenguaje" value="Python"> Python
+    </label><br>
+    <label>
+        <input type="radio" name="lenguaje" value="C++"> C++
+    </label><br>
+    <label>
+        <input type="radio" name="lenguaje" value="Otro"> Otro</label>
+        <br>
+        <br>
+    <button type="submit">Votar</button>
+  </form>
+
+  <h2>Resultados</h2>
+  <table class="resultados">
+    <thead>
+      <tr>
+        <th>Opcion</th>
+        <th>Votos</th>
+        <th>Porcentaje</th>
+      </tr>
+    </thead>
+    <tbody id="tresultados">
+      <tr><td>JavaScript</td><td id="votos.js">0</td><td id="porc.js">0%</td></tr>
+      <tr><td>Python</td><td id="votos.py">0</td><td id="porc.py">0%</td></tr>
+      <tr><td>C++</td><td id="votos.cpp">0</td><td id="porc.cpp">0%</td></tr>
+      <tr><td>Otro</td><td id="votos.otro">0</td><td id="porc.otro">0%</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    let votos = {
+      "JavaScript": 0,
+      "Python": 0,
+      "C++": 0,
+      "Otro": 0
+    };
+
+    const form = document.getElementById("pregunta");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const opcion = document.querySelector('input[name="lenguaje"]:checked');
+      if (!opcion) {
+        alert("Asegurate de seleccionar una opcion.");
+        return;
+      }
+
+      votos[opcion.value]++;
+
+      const inputs = form.querySelectorAll("input, button");
+      inputs.forEach(input => input.disabled = true);
+
+      actualizarResultados();
+    });
+
+    function actualizarResultados() {
+      const total = votos["JavaScript"] + votos["Python"] + votos["C++"] + votos["Otro"];
+
+      function calcularPorc(votos) {
+        return total > 0 ? ((votos / total) * 100).toFixed(1) + "%" : "0%";
+      }
+
+      document.getElementById("votos.js").textContent = votos["JavaScript"];
+      document.getElementById("porc.js").textContent = calcularPorc(votos["JavaScript"]);
+
+      document.getElementById("votos.py").textContent = votos["Python"];
+      document.getElementById("porc.py").textContent = calcularPorc(votos["Python"]);
+
+      document.getElementById("votos.cpp").textContent = votos["C++"];
+      document.getElementById("porc.cpp").textContent = calcularPorc(votos["C++"]);
+
+      document.getElementById("votos.otro").textContent = votos["Otro"];
+      document.getElementById("porc.otro").textContent = calcularPorc(votos["Otro"]);
+    }
+  </script>
+
+</body>
+</html>
